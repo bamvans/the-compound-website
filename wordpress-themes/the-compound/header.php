@@ -41,7 +41,7 @@
 				)
 			);
 			?>
-			<a class="btn btn--red btn--sm site-nav__cta" href="<?php echo esc_url( compound_booking_url( '' ) ); ?>">
+			<a class="btn btn--red btn--sm site-nav__cta" href="<?php echo esc_url( compound_booking_url( 'gym' ) ); ?>">
 				<?php echo esc_html( compound_mod( 'booking_label' ) ); ?>
 			</a>
 		</nav>

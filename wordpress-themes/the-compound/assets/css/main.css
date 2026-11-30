@@ -357,6 +357,18 @@ button { font: inherit; }
 .features--dark li { border-top-color: rgba(255, 255, 255, 0.14); }
 @media (max-width: 900px) { .train__grid { grid-template-columns: 1fr; } .train__media { order: -1; max-width: 560px; } }
 
+/* ---------- Ways to train ---------- */
+.plans__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+.plan {
+	position: relative; display: flex; flex-direction: column; align-items: flex-start;
+	padding: clamp(1.75rem, 3vw, 2.5rem); background: #fff; border-top: 4px solid var(--c-brand);
+}
+.plan__mark { width: 20px; height: 20px; margin-bottom: 1.5rem; }
+.plan__title { font-size: clamp(2rem, 3vw, 2.6rem); margin-bottom: 0.75rem; }
+.plan p { color: var(--c-ink-soft); font-size: 0.9375rem; }
+.plan .plan__price { margin: auto 0 1.25rem; padding-top: 1rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-ink); }
+@media (max-width: 860px) { .plans__grid { grid-template-columns: 1fr; } }
+
 /* ---------- Ways to stay ---------- */
 .posters { background: #1d1f20; color: #f3f2ee; }
 .posters .lead { color: rgba(243, 242, 238, 0.7); }

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COMPOUND_VERSION', '3.0.0' );
+define( 'COMPOUND_VERSION', '4.0.0' );
 define( 'COMPOUND_DIR', get_template_directory() );
 define( 'COMPOUND_URI', get_template_directory_uri() );
 

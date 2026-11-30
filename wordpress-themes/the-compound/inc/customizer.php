@@ -113,7 +113,7 @@ function compound_customize_register( $wp_customize ) {
 		'compound_contact'  => __( 'Contact & booking', 'the-compound' ),
 		'compound_hero'     => __( 'Hero', 'the-compound' ),
 		'compound_offer'    => __( 'What we offer', 'the-compound' ),
-		'compound_stay'     => __( 'The stay', 'the-compound' ),
+		'compound_stay'     => __( 'Accommodation (optional)', 'the-compound' ),
 		'compound_posters'  => __( 'Made for… posters', 'the-compound' ),
 		'compound_events'   => __( 'Events section', 'the-compound' ),
 		'compound_gallery'  => __( 'Gallery / Instagram', 'the-compound' ),
@@ -157,6 +157,7 @@ function compound_customize_register( $wp_customize ) {
 	$add( 'hero_text', $s, __( 'Intro text', 'the-compound' ), 'textarea' );
 	$add( 'hero_cta2_label', $s, __( 'Second button label', 'the-compound' ) );
 	$add( 'hero_cta2_url', $s, __( 'Second button link', 'the-compound' ), 'url' );
+	$add( 'hero_facts', $s, __( 'Facts under the hero (comma separated)', 'the-compound' ) );
 	$add( 'ticker', $s, __( 'Scrolling line of words (comma separated, empty to hide)', 'the-compound' ) );
 	$add( 'intro_text', $s, __( 'Intro statement under the hero (empty to hide)', 'the-compound' ), 'textarea' );
 
@@ -177,7 +178,7 @@ function compound_customize_register( $wp_customize ) {
 	// Stay.
 	$s = 'compound_stay';
 	$add( 'stay_image', $s, __( 'Image', 'the-compound' ), 'image' );
-	$add( 'stay_title', $s, __( 'Title', 'the-compound' ) );
+	$add( 'stay_title', $s, __( 'Title (fill in to show this section)', 'the-compound' ) );
 	$add( 'stay_script', $s, __( 'Script word', 'the-compound' ) );
 	$add( 'stay_text', $s, __( 'Text', 'the-compound' ), 'textarea' );
 	$add( 'stay_features', $s, __( 'Features (one per line)', 'the-compound' ), 'textarea' );
@@ -190,6 +191,20 @@ function compound_customize_register( $wp_customize ) {
 	$add( 'train_script', $s, __( 'Script word', 'the-compound' ) );
 	$add( 'train_text', $s, __( 'Text', 'the-compound' ), 'textarea' );
 	$add( 'train_list', $s, __( 'Kit list (one per line)', 'the-compound' ), 'textarea' );
+
+	// Ways to train.
+	$wp_customize->add_section( 'compound_plans', array( 'title' => __( 'Ways to train', 'the-compound' ), 'panel' => 'compound', 'priority' => 46 ) );
+	$s = 'compound_plans';
+	$add( 'plans_title', $s, __( 'Section title', 'the-compound' ) );
+	$add( 'plans_script', $s, __( 'Section script line', 'the-compound' ) );
+	$add( 'plans_text', $s, __( 'Intro text', 'the-compound' ), 'textarea' );
+	foreach ( array_keys( compound_plans() ) as $i ) {
+		/* translators: %d: card number. */
+		$label = sprintf( __( 'Card %d', 'the-compound' ), $i );
+		$add( "plan_{$i}_title", $s, $label . ' — ' . __( 'title (empty to hide)', 'the-compound' ) );
+		$add( "plan_{$i}_text", $s, $label . ' — ' . __( 'text', 'the-compound' ), 'textarea' );
+		$add( "plan_{$i}_price", $s, $label . ' — ' . __( 'price line', 'the-compound' ) );
+	}
 
 	// Posters.
 	$s = 'compound_posters';

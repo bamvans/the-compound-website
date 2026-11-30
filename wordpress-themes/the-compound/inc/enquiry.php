@@ -20,12 +20,13 @@ function compound_enquiry_types() {
 	return apply_filters(
 		'compound_enquiry_types',
 		array(
-			'stay'      => __( 'Stay — sea view accommodation', 'the-compound' ),
-			'gym'       => __( 'Gym / training / coaching', 'the-compound' ),
+			'gym'       => __( 'Gym — drop-in or membership', 'the-compound' ),
+			'training'  => __( 'Personal training / boxing coaching', 'the-compound' ),
 			'studio'    => __( 'Studio hire', 'the-compound' ),
 			'cafe'      => __( 'Café', 'the-compound' ),
 			'events'    => __( 'Event or rooftop booking', 'the-compound' ),
 			'workshops' => __( 'Workshop', 'the-compound' ),
+			'rooftop'   => __( 'Rooftop', 'the-compound' ),
 			'other'     => __( 'Something else', 'the-compound' ),
 		)
 	);

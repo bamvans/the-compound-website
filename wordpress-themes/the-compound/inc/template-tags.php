@@ -182,7 +182,7 @@ function compound_whatsapp_url() {
  * @param string $type Enquiry type slug.
  * @return string
  */
-function compound_booking_url( $type = 'stay' ) {
+function compound_booking_url( $type = 'gym' ) {
 	$url = compound_mod( 'booking_url' );
 	return $url ? $url : compound_enquiry_url( $type );
 }
@@ -257,12 +257,11 @@ function compound_posted_on() {
  */
 function compound_menu_fallback() {
 	$items = array(
-		'#stay'    => __( 'Stay', 'the-compound' ),
-		'#offer'   => __( 'Café & Studio', 'the-compound' ),
-		'#train'   => __( 'Gym', 'the-compound' ),
-		'#events'  => __( 'Events', 'the-compound' ),
-		'#gallery' => __( 'Gallery', 'the-compound' ),
-		'#contact' => __( 'Contact', 'the-compound' ),
+		'#train'         => __( 'Gym', 'the-compound' ),
+		'#train-with-us' => __( 'Train with us', 'the-compound' ),
+		'#offer'         => __( 'Café & Studio', 'the-compound' ),
+		'#events'        => __( 'Events', 'the-compound' ),
+		'#contact'       => __( 'Contact', 'the-compound' ),
 	);
 	echo '<ul class="menu">';
 	foreach ( $items as $hash => $label ) {

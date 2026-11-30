@@ -9,7 +9,7 @@ get_header();
 
 $hero_image = compound_mod( 'hero_image' );
 $hero_url   = is_numeric( $hero_image ) ? wp_get_attachment_image_url( (int) $hero_image, 'full' ) : '';
-$facts      = array_slice( array_filter( array_map( 'trim', explode( "\n", (string) compound_mod( 'stay_features' ) ) ) ), 0, 3 );
+$facts      = array_filter( array_map( 'trim', explode( ',', (string) compound_mod( 'hero_facts' ) ) ) );
 ?>
 
 <section class="hero<?php echo $hero_url ? ' has-image' : ''; ?>" <?php echo $hero_url ? 'style="--hero-image:url(' . esc_url( $hero_url ) . ')"' : ''; ?>>
@@ -28,7 +28,7 @@ $facts      = array_slice( array_filter( array_map( 'trim', explode( "\n", (stri
 			<p class="hero__text"><?php echo esc_html( compound_mod( 'hero_text' ) ); ?></p>
 		<?php endif; ?>
 		<div class="hero__actions">
-			<a class="btn btn--red" href="<?php echo esc_url( compound_booking_url() ); ?>"><?php echo esc_html( compound_mod( 'booking_label' ) ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
+			<a class="btn btn--red" href="<?php echo esc_url( compound_booking_url( 'gym' ) ); ?>"><?php echo esc_html( compound_mod( 'booking_label' ) ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
 			<?php if ( compound_mod( 'hero_cta2_label' ) && compound_mod( 'hero_cta2_url' ) ) : ?>
 				<a class="link-arrow link-arrow--light" href="<?php echo esc_url( compound_mod( 'hero_cta2_url' ) ); ?>"><?php echo esc_html( compound_mod( 'hero_cta2_label' ) ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
 			<?php endif; ?>
@@ -71,27 +71,54 @@ if ( is_page() ) :
 endif;
 ?>
 
-<section class="section stay" id="stay">
-	<div class="wrap stay__grid">
-		<div class="stay__media reveal">
-			<div class="stay__main"><?php compound_image( compound_mod( 'stay_image' ), 'compound-card', 'stay__img', __( 'The house', 'the-compound' ), 'house' ); ?></div>
-			<div class="stay__inset"><?php compound_image( compound_mod( 'offer_stay_image' ), 'compound-square', 'stay__img', __( 'Sea view', 'the-compound' ), 'sea' ); ?></div>
+<?php if ( compound_mod( 'train_title' ) ) : ?>
+	<section class="section train" id="train">
+		<div class="train__hex" aria-hidden="true"></div>
+		<div class="wrap train__grid">
+			<div class="train__body reveal">
+				<?php compound_meta_row( __( 'Boxing & strength', 'the-compound' ) ); ?>
+				<?php compound_heading( compound_mod( 'train_title' ), compound_mod( 'train_script' ) ); ?>
+				<p class="lead"><?php echo esc_html( compound_mod( 'train_text' ) ); ?></p>
+				<?php
+				$kit = array_filter( array_map( 'trim', explode( "\n", (string) compound_mod( 'train_list' ) ) ) );
+				if ( $kit ) :
+					?>
+					<ul class="features features--dark">
+						<?php foreach ( $kit as $item ) : ?>
+							<li><?php echo compound_mark(); // phpcs:ignore ?><?php echo esc_html( $item ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+				<a class="btn btn--red" href="<?php echo esc_url( compound_enquiry_url( 'gym' ) ); ?>"><?php esc_html_e( 'Book a session', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
+			</div>
+			<div class="train__media reveal">
+				<?php compound_image( compound_mod( 'train_image' ), 'compound-card', 'train__img', __( 'The gym', 'the-compound' ), 'gym' ); ?>
+			</div>
 		</div>
-		<div class="stay__body reveal">
-			<?php compound_meta_row( __( 'Sleeps 4', 'the-compound' ) ); ?>
-			<?php compound_heading( compound_mod( 'stay_title' ), compound_mod( 'stay_script' ) ); ?>
-			<p class="lead"><?php echo esc_html( compound_mod( 'stay_text' ) ); ?></p>
+	</section>
+<?php endif; ?>
+
+<section class="section plans" id="train-with-us">
+	<div class="wrap">
+		<header class="section__head section__head--split">
+			<?php compound_heading( compound_mod( 'plans_title' ), compound_mod( 'plans_script' ) ); ?>
+			<p class="lead"><?php echo esc_html( compound_mod( 'plans_text' ) ); ?></p>
+		</header>
+		<div class="plans__grid">
 			<?php
-			$features = array_filter( array_map( 'trim', explode( "\n", (string) compound_mod( 'stay_features' ) ) ) );
-			if ( $features ) :
+			foreach ( array_keys( compound_plans() ) as $i ) :
+				if ( ! compound_mod( "plan_{$i}_title" ) ) {
+					continue;
+				}
 				?>
-				<ul class="features">
-					<?php foreach ( $features as $feature ) : ?>
-						<li><?php echo compound_mark(); // phpcs:ignore ?><?php echo esc_html( $feature ); ?></li>
-					<?php endforeach; ?>
-				</ul>
-			<?php endif; ?>
-			<a class="btn btn--dark" href="<?php echo esc_url( compound_booking_url() ); ?>"><?php echo esc_html( compound_mod( 'booking_label' ) ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
+				<article class="plan reveal">
+					<?php echo compound_mark( 'plan__mark' ); // phpcs:ignore ?>
+					<h3 class="plan__title"><?php echo esc_html( compound_mod( "plan_{$i}_title" ) ); ?></h3>
+					<p><?php echo esc_html( compound_mod( "plan_{$i}_text" ) ); ?></p>
+					<p class="plan__price"><?php echo esc_html( compound_mod( "plan_{$i}_price" ) ); ?></p>
+					<a class="link-arrow" href="<?php echo esc_url( compound_enquiry_url( 'gym', compound_mod( "plan_{$i}_title" ) ) ); ?>"><?php esc_html_e( 'Enquire', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
+				</article>
+			<?php endforeach; ?>
 		</div>
 	</div>
 </section>
@@ -131,7 +158,8 @@ if ( $ticker ) :
 					'studio'    => 'studio',
 					'gym'       => 'gym',
 					'events'    => 'bush',
-					'workshops' => 'gym',
+					'workshops' => 'studio',
+					'rooftop'   => 'sea',
 				);
 				?>
 				<a class="offer-card reveal" href="<?php echo esc_url( $url ); ?>">
@@ -147,31 +175,31 @@ if ( $ticker ) :
 	</div>
 </section>
 
-<?php if ( compound_mod( 'train_title' ) ) : ?>
-	<section class="section train" id="train">
-		<div class="train__hex" aria-hidden="true"></div>
-		<div class="wrap train__grid">
-			<div class="train__body reveal">
-				<?php compound_meta_row( __( 'Private gym', 'the-compound' ) ); ?>
-				<?php compound_heading( compound_mod( 'train_title' ), compound_mod( 'train_script' ) ); ?>
-				<p class="lead"><?php echo esc_html( compound_mod( 'train_text' ) ); ?></p>
-				<?php
-				$kit = array_filter( array_map( 'trim', explode( "\n", (string) compound_mod( 'train_list' ) ) ) );
-				if ( $kit ) :
-					?>
-					<ul class="features features--dark">
-						<?php foreach ( $kit as $item ) : ?>
-							<li><?php echo compound_mark(); // phpcs:ignore ?><?php echo esc_html( $item ); ?></li>
-						<?php endforeach; ?>
-					</ul>
-				<?php endif; ?>
-				<a class="btn btn--red" href="<?php echo esc_url( compound_enquiry_url( 'gym' ) ); ?>"><?php esc_html_e( 'Book a session', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
-			</div>
-			<div class="train__media reveal">
-				<?php compound_image( compound_mod( 'train_image' ), 'compound-card', 'train__img', __( 'The gym', 'the-compound' ), 'gym' ); ?>
-			</div>
+<?php if ( compound_mod( 'stay_title' ) ) : ?>
+<section class="section stay" id="stay">
+	<div class="wrap stay__grid">
+		<div class="stay__media reveal">
+			<div class="stay__main"><?php compound_image( compound_mod( 'stay_image' ), 'compound-card', 'stay__img', __( 'The house', 'the-compound' ), 'house' ); ?></div>
+			<div class="stay__inset"><?php compound_image( compound_mod( 'offer_stay_image' ), 'compound-square', 'stay__img', __( 'Sea view', 'the-compound' ), 'sea' ); ?></div>
 		</div>
-	</section>
+		<div class="stay__body reveal">
+			<?php compound_meta_row( __( 'Sleeps 4', 'the-compound' ) ); ?>
+			<?php compound_heading( compound_mod( 'stay_title' ), compound_mod( 'stay_script' ) ); ?>
+			<p class="lead"><?php echo esc_html( compound_mod( 'stay_text' ) ); ?></p>
+			<?php
+			$features = array_filter( array_map( 'trim', explode( "\n", (string) compound_mod( 'stay_features' ) ) ) );
+			if ( $features ) :
+				?>
+				<ul class="features">
+					<?php foreach ( $features as $feature ) : ?>
+						<li><?php echo compound_mark(); // phpcs:ignore ?><?php echo esc_html( $feature ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+			<a class="btn btn--dark" href="<?php echo esc_url( compound_booking_url() ); ?>"><?php echo esc_html( compound_mod( 'booking_label' ) ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
+		</div>
+	</div>
+</section>
 <?php endif; ?>
 
 <?php
