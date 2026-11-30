@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Export a running local WordPress site to static HTML for GitHub Pages.
 
-Usage: export-static.py <site-url> <out-dir> <pages-base-path>
+Usage: export-static.py <site-url> <out-dir> <pages-base-path> [--explicit-index]
   e.g. export-static.py http://localhost:8080 ../docs /30-seconds-of-code/
+
+--explicit-index links to folder/index.html instead of folder/ and drops query
+strings on links to other pages, for hosts that don't resolve directory URLs.
 
 Crawls every same-site page and asset reachable from the home page, rewrites
 links to relative paths (so it works under any sub-path), turns the enquiry
@@ -12,6 +15,7 @@ import os, re, sys, posixpath, urllib.request, urllib.parse
 from html import unescape
 
 SITE, OUT, BASE = sys.argv[1].rstrip('/'), sys.argv[2], sys.argv[3]
+EXPLICIT = '--explicit-index' in sys.argv[4:]
 host = urllib.parse.urlparse(SITE).netloc
 
 BANNER = ('<div style="position:relative;z-index:100;background:#e8401c;color:#fff;'
@@ -69,14 +73,19 @@ def rel(from_dest, to_path):
     target = to_path.lstrip('/')
     r = posixpath.relpath(target or '.', from_dir or '.')
     if to_path.endswith('/'):
-        r = (r + '/') if r != '.' else './'
+        if EXPLICIT:
+            r = 'index.html' if r == '.' else r + '/index.html'
+        else:
+            r = (r + '/') if r != '.' else './'
     return r
 
 for dest, (path, text, ctype) in pages.items():
     def repl(m):
-        full = m.group(0)
+        full = m.group(0).replace('&#038;', '&').replace('&amp;', '&')
         u = urllib.parse.urlparse(full)
-        q = ('?' + u.query) if u.query else ''
+        q = ('?' + u.query.replace('&', '&amp;')) if u.query else ''
+        if EXPLICIT and q and local_path(u.path or '/') != posixpath.relpath(dest, OUT):
+            q = ''
         frag = ('#' + u.fragment) if u.fragment else ''
         return rel(dest, u.path or '/') + q + frag
     text = re.sub(re.escape(SITE) + r'''[^"'\s)<>]*''', repl, text)
