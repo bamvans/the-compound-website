@@ -90,6 +90,6 @@ Requires WordPress 6.2+ and PHP 7.4+. Tested on WordPress 7.1.
 `../tools/export-static.py` turns a running local install into plain HTML for showing the design to the client. The result is in `/docs` on this branch.
 
 1. On GitHub: **Settings → Pages → Build and deployment → Deploy from a branch**, choose this branch and the `/docs` folder, then **Save**.
-2. After a minute it's live at `https://<user>.github.io/30-seconds-of-code/`.
+2. After a minute it's live at `https://bamvans.github.io/the-compound-website/`.
 
 The preview has a "Design preview" banner, and its enquiry form only shows a message. On the real WordPress site the form sends email.
