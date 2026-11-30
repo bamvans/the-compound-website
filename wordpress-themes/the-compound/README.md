@@ -59,9 +59,9 @@ Optional, hidden by default: an **Accommodation** section and **"Made for…" po
 
 ## Placeholder copy to confirm with the client
 
-Taken from their profile and posts: *4-Person Sea View Stay*, *Café | Studio | Gym | Events | Workshops*, *Bazley Beach, KZN*, and the Whale Watching / Kite Boarders poster text.
+From their profile: *Café | Studio | Gym | Events | Workshops*, *Bazley Beach, KZN*, and their "Holidays mean x2, not skip" line.
 
-Written as placeholders, to confirm: the Studio, Café and Workshops blurbs, the third poster ("Fight *Camp*"), the stay feature list, and the hero line. There are no prices or contact details yet; add the real ones in the Customizer.
+Written as placeholders, to confirm: the hero line, the card blurbs, the gym kit list, the "Ways to train" options, and the sample events in the preview. There are no prices, hours or contact details yet; add the real ones in the Customizer.
 
 ## Files
 
