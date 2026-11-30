@@ -12,7 +12,7 @@ $hero_url   = is_numeric( $hero_image ) ? wp_get_attachment_image_url( (int) $he
 $facts      = array_filter( array_map( 'trim', explode( ',', (string) compound_mod( 'hero_facts' ) ) ) );
 ?>
 
-<section class="hero<?php echo $hero_url ? ' has-image' : ''; ?>" <?php echo $hero_url ? 'style="--hero-image:url(' . esc_url( $hero_url ) . ')"' : ''; ?>>
+<section class="hero<?php echo $hero_url ? ' has-image' : ''; ?>" <?php echo $hero_url ? 'style="background-image:url(\'' . esc_url( $hero_url ) . '\')"' : ''; ?>>
 	<?php if ( ! $hero_url ) : ?>
 		<div class="hero__art" aria-hidden="true"><?php get_template_part( 'template-parts/hero-art' ); ?></div>
 	<?php endif; ?>

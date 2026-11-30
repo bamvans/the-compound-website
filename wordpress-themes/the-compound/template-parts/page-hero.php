@@ -17,7 +17,7 @@ $args = wp_parse_args(
 	)
 );
 ?>
-<header class="page-hero<?php echo $args['image'] ? ' has-image' : ''; ?>"<?php echo $args['image'] ? ' style="--hero-image:url(' . esc_url( $args['image'] ) . ')"' : ''; ?>>
+<header class="page-hero<?php echo $args['image'] ? ' has-image' : ''; ?>"<?php echo $args['image'] ? ' style="background-image:url(\'' . esc_url( $args['image'] ) . '\')"' : ''; ?>>
 	<div class="hero__hex" aria-hidden="true"></div>
 	<div class="wrap page-hero__inner">
 		<?php compound_meta_row( $args['meta'] ); ?>

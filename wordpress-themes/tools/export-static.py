@@ -18,10 +18,10 @@ SITE, OUT, BASE = sys.argv[1].rstrip('/'), sys.argv[2], sys.argv[3]
 EXPLICIT = '--explicit-index' in sys.argv[4:]
 host = urllib.parse.urlparse(SITE).netloc
 
-BANNER = ('<div style="position:relative;z-index:100;background:#e8401c;color:#fff;'
-          'font:600 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;'
-          'text-align:center;padding:8px 12px">Design preview &middot; concept website for The Compound '
-          '&middot; sample content &amp; stock photos (Unsplash)</div>')
+BANNER = ('<div style="position:fixed;left:12px;bottom:12px;z-index:30;pointer-events:none;max-width:calc(100% - 90px);'
+          'background:rgba(232,64,28,.92);color:#fff;font:600 10px/1.35 Inter,system-ui,sans-serif;letter-spacing:.06em;'
+          'text-transform:uppercase;padding:6px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)">'
+          'Design preview &middot; sample content &amp; stock photos</div>')
 DEMO_JS = ('<script>document.addEventListener("submit",function(e){var f=e.target;'
            'if(!f.classList.contains("enquiry__form"))return;e.preventDefault();'
            'var n=document.createElement("div");n.className="enquiry__notice enquiry__notice--ok";'
