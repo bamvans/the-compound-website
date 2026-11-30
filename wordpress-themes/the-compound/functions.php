@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COMPOUND_VERSION', '2.0.0' );
+define( 'COMPOUND_VERSION', '3.0.0' );
 define( 'COMPOUND_DIR', get_template_directory() );
 define( 'COMPOUND_URI', get_template_directory_uri() );
 
@@ -68,12 +68,12 @@ function compound_content_width() {
 add_action( 'after_setup_theme', 'compound_content_width', 0 );
 
 /**
- * Google Fonts URL (Instrument Serif display, Manrope body).
+ * Google Fonts URL (Anton display, Inter body, Yellowtail script) — matching their Instagram posters.
  *
  * @return string
  */
 function compound_fonts_url() {
-	return 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap';
+	return 'https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Yellowtail&display=swap';
 }
 
 /**

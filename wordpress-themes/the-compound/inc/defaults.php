@@ -17,34 +17,34 @@ defined( 'ABSPATH' ) || exit;
 function compound_offerings() {
 	return array(
 		'stay'      => array(
-			'title'  => __( 'The House', 'the-compound' ),
-			'script' => __( 'sleeps four', 'the-compound' ),
-			'text'   => __( 'Linen, light and the sound of the sea. A private, sea-facing residence made for slow mornings and long evenings.', 'the-compound' ),
-		),
-		'events'    => array(
-			'title'  => __( 'The Rooftop', 'the-compound' ),
-			'script' => __( 'for sundowners', 'the-compound' ),
-			'text'   => __( 'A lounge above the trees with the whole coastline in view. Golden hour, a fire and good company.', 'the-compound' ),
+			'title'  => __( 'Stay', 'the-compound' ),
+			'script' => __( 'Sea view', 'the-compound' ),
+			'text'   => __( 'A private 4-person stay on Bazley Beach. Wake up to the ocean, fall asleep to it.', 'the-compound' ),
 		),
 		'cafe'      => array(
-			'title'  => __( 'The Café', 'the-compound' ),
-			'script' => __( 'downstairs', 'the-compound' ),
-			'text'   => __( 'Proper coffee and something good to eat, a few steps from your door.', 'the-compound' ),
+			'title'  => __( 'Café', 'the-compound' ),
+			'script' => __( 'Refuel', 'the-compound' ),
+			'text'   => __( 'Coffee before the session, something good after it — right downstairs.', 'the-compound' ),
 		),
 		'studio'    => array(
-			'title'  => __( 'The Studio', 'the-compound' ),
-			'script' => __( 'for creatives', 'the-compound' ),
-			'text'   => __( 'A bright, clean studio for shoots, content days and creative work. Available to guests and by request.', 'the-compound' ),
+			'title'  => __( 'Studio', 'the-compound' ),
+			'script' => __( 'Shoot it', 'the-compound' ),
+			'text'   => __( 'A clean, light-controlled photo studio for portraits, brands and content days.', 'the-compound' ),
 		),
 		'gym'       => array(
-			'title'  => __( 'Wellness', 'the-compound' ),
-			'script' => __( 'move & restore', 'the-compound' ),
-			'text'   => __( 'A private, fully kitted gym for the mornings you feel like moving — and the garden for the ones you don’t.', 'the-compound' ),
+			'title'  => __( 'Gym', 'the-compound' ),
+			'script' => __( 'No skip days', 'the-compound' ),
+			'text'   => __( 'Bags, pads, kettlebells and a full rack under the hex lights. Holidays mean x2, not skip.', 'the-compound' ),
+		),
+		'events'    => array(
+			'title'  => __( 'Events', 'the-compound' ),
+			'script' => __( 'Rooftop', 'the-compound' ),
+			'text'   => __( 'Fight nights, launches, sundowners and private parties with the ocean as the backdrop.', 'the-compound' ),
 		),
 		'workshops' => array(
-			'title'  => __( 'Gatherings', 'the-compound' ),
-			'script' => __( 'small & curated', 'the-compound' ),
-			'text'   => __( 'Long-table lunches, workshops and private celebrations, hosted with care.', 'the-compound' ),
+			'title'  => __( 'Workshops', 'the-compound' ),
+			'script' => __( 'Learn more', 'the-compound' ),
+			'text'   => __( 'Hands-on sessions with coaches, photographers and creators. Small groups, real skills.', 'the-compound' ),
 		),
 	);
 }
@@ -58,21 +58,21 @@ function compound_posters() {
 	return array(
 		1 => array(
 			'big'    => __( 'Whale', 'the-compound' ),
-			'script' => __( 'season', 'the-compound' ),
-			'meta'   => __( 'June – November', 'the-compound' ),
-			'text'   => __( 'Every window is an invitation to look seaward. Coffee in hand, front-row seats to the migration.', 'the-compound' ),
+			'script' => __( 'Watching', 'the-compound' ),
+			'meta'   => __( 'Accommodates 12+', 'the-compound' ),
+			'text'   => __( 'Watching for the blow? We’ve got the front-row seat. A private residence where every window is an invitation to look seaward.', 'the-compound' ),
 		),
 		2 => array(
 			'big'    => __( 'Kite', 'the-compound' ),
-			'script' => __( 'season', 'the-compound' ),
-			'meta'   => __( 'For the wind chasers', 'the-compound' ),
-			'text'   => __( 'Days on the water, evenings by the fire. Rinse, refuel at the café and watch the sun drop from the rooftop.', 'the-compound' ),
+			'script' => __( 'Boarders', 'the-compound' ),
+			'meta'   => __( 'Accommodates 15+', 'the-compound' ),
+			'text'   => __( 'Chasing wind? We’ve got the spot. Gym, pool, bonfire, a rooftop lounge and a garden big enough for the whole crew.', 'the-compound' ),
 		),
 		3 => array(
-			'big'    => __( 'Long', 'the-compound' ),
-			'script' => __( 'weekends', 'the-compound' ),
-			'meta'   => __( 'Celebrations & retreats', 'the-compound' ),
-			'text'   => __( 'Birthdays, small retreats and slow weekends away with the people you love most.', 'the-compound' ),
+			'big'    => __( 'Training', 'the-compound' ),
+			'script' => __( 'Camp', 'the-compound' ),
+			'meta'   => __( 'Teams & coaches', 'the-compound' ),
+			'text'   => __( 'Train, eat, sleep, repeat. Bring the team — the bags are downstairs and the beach is out front.', 'the-compound' ),
 		),
 	);
 }
@@ -95,24 +95,31 @@ function compound_defaults() {
 		'facebook_url'    => '',
 		'tiktok_url'      => '',
 		'booking_url'     => '',
-		'booking_label'   => __( 'Enquire to stay', 'the-compound' ),
+		'booking_label'   => __( 'Enquire now', 'the-compound' ),
 		'enquiry_email'   => '',
 		'show_map'        => false,
 
 		// Hero.
 		'hero_image'      => '',
-		'hero_eyebrow'    => __( 'Bazley Beach · KZN South Coast', 'the-compound' ),
-		'hero_title'      => __( 'A private retreat', 'the-compound' ),
+		'hero_eyebrow'    => __( 'South Coast Getaway', 'the-compound' ),
+		'hero_title'      => __( 'The Compound', 'the-compound' ),
 		'hero_script'     => __( 'by the sea', 'the-compound' ),
-		'hero_text'       => __( 'A sea-view house for four, with a café downstairs, a private studio and a rooftop made for sundowners.', 'the-compound' ),
-		'hero_cta2_label' => __( 'Explore the house', 'the-compound' ),
-		'hero_cta2_url'   => '#stay',
+		'hero_text'       => __( 'A 4-person sea view stay on Bazley Beach — with a café, photo studio and fighters’ gym downstairs, and a rooftop made for events.', 'the-compound' ),
+		'hero_cta2_label' => __( 'What’s on', 'the-compound' ),
+		'hero_cta2_url'   => '#events',
 
 		// Ticker.
-		'ticker'          => __( 'Sea views, Rooftop sundowners, Café downstairs, Private studio, Wellness, Gatherings', 'the-compound' ),
+		'ticker'          => __( 'Gym, Studio, Stay, Events, Rooftop, Café, Workshops', 'the-compound' ),
 
 		// Intro statement.
-		'intro_text'      => __( 'Slow mornings, salt air and a house that has everything you need — so you never have to leave. Unless it’s for the beach.', 'the-compound' ),
+		'intro_text'      => __( 'Wake up to the ocean, train under the hex lights, shoot in the studio and end the day on the rooftop — without ever leaving the property.', 'the-compound' ),
+
+		// Train (gym feature).
+		'train_image'     => '',
+		'train_title'     => __( 'Train', 'the-compound' ),
+		'train_script'    => __( 'on holiday', 'the-compound' ),
+		'train_text'      => __( 'Holidays mean x2, not ‘skip’. Our private gym is built for fighters and lifters alike — padded floors, heavy bags and the hex lights overhead. Guests train free; coaching on request.', 'the-compound' ),
+		'train_list'      => __( "Heavy bags & pads\nKettlebells & dumbbells\nRack, bench & plates\nBoxing coaching on request", 'the-compound' ),
 
 		// Offerings intro.
 		'offer_title'     => __( 'Everything', 'the-compound' ),
@@ -120,32 +127,32 @@ function compound_defaults() {
 
 		// Stay.
 		'stay_image'      => '',
-		'stay_title'      => __( 'The house', 'the-compound' ),
-		'stay_script'     => __( 'by the sea', 'the-compound' ),
-		'stay_text'       => __( 'A private residence for four, where every window is an invitation to look seaward. Days drift between the garden, the café and the beach; evenings belong to the rooftop and the fire.', 'the-compound' ),
-		'stay_features'   => __( "Sleeps 4\nSea-facing views\nRooftop lounge\nFire pit & garden\nCafé on site\nPrivate studio & gym", 'the-compound' ),
+		'stay_title'      => __( 'Sea View', 'the-compound' ),
+		'stay_script'     => __( 'Stay', 'the-compound' ),
+		'stay_text'       => __( 'Our private residence sleeps four, with every window an invitation to look seaward. Guests get the gym, the rooftop lounge, the bonfire and the garden — train hard, switch off and watch the whales roll past.', 'the-compound' ),
+		'stay_features'   => __( "Sleeps 4\nSea views\nRooftop lounge\nBonfire & garden\nGym access\nMinutes from the beach", 'the-compound' ),
 
 		// Posters.
-		'posters_title'   => __( 'Ways', 'the-compound' ),
-		'posters_script'  => __( 'to stay', 'the-compound' ),
+		'posters_title'   => __( 'Made', 'the-compound' ),
+		'posters_script'  => __( 'for your crew', 'the-compound' ),
 		'posters_year'    => gmdate( 'Y' ),
 
 		// Events.
-		'events_title'    => __( 'Gatherings', 'the-compound' ),
-		'events_script'   => __( '& workshops', 'the-compound' ),
+		'events_title'    => __( 'What’s', 'the-compound' ),
+		'events_script'   => __( 'on', 'the-compound' ),
 
 		// Gallery.
-		'gallery_title'     => __( 'Moments', 'the-compound' ),
-		'gallery_script'    => __( 'from the coast', 'the-compound' ),
+		'gallery_title'     => __( 'Follow', 'the-compound' ),
+		'gallery_script'    => __( 'the feed', 'the-compound' ),
 		'gallery_shortcode' => '',
 
 		// Contact.
-		'contact_title'   => __( 'Come', 'the-compound' ),
-		'contact_script'  => __( 'stay with us', 'the-compound' ),
-		'contact_text'    => __( 'Stays, studio days and gatherings are all booked on request. Tell us a little about your plans and we’ll reply personally by email.', 'the-compound' ),
+		'contact_title'   => __( 'Book', 'the-compound' ),
+		'contact_script'  => __( 'on request', 'the-compound' ),
+		'contact_text'    => __( 'Stays, studio slots, training sessions and events are all booked on request. Send us an enquiry and we’ll get back to you by email.', 'the-compound' ),
 
 		// Footer.
-		'footer_text'     => __( 'Stay · Café · Studio · Rooftop · Gatherings', 'the-compound' ),
+		'footer_text'     => __( 'Gym · Studio · Stay · Events · Rooftop', 'the-compound' ),
 	);
 
 	foreach ( compound_offerings() as $key => $offer ) {

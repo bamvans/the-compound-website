@@ -1,23 +1,24 @@
 /* Make the block editor feel like the front end. */
 body {
-	font-family: Manrope, system-ui, sans-serif;
+	font-family: Inter, system-ui, sans-serif;
 	font-size: 1.0625rem;
 	line-height: 1.7;
-	color: #1f1d1a;
-	background: #f6f2ec;
+	color: #161718;
+	background: #f3f2ee;
 }
 h1, h2, h3, h4,
 .editor-post-title__input {
-	font-family: "Instrument Serif", Georgia, serif;
+	font-family: Anton, Impact, sans-serif;
 	font-weight: 400;
-	line-height: 1.05;
+	text-transform: uppercase;
+	line-height: 1;
 }
-a { color: #59604a; }
+a { color: #3f5137; }
 .wp-block-button__link {
 	border-radius: 999px;
-	background: #1f1d1a;
-	color: #f6f2ec;
+	background: #e8401c;
+	color: #fff;
 	font-size: 0.875rem;
 	font-weight: 600;
 }
-blockquote { border-left: 1px solid #1f1d1a; padding-left: 1.5rem; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 1.6rem; }
+blockquote { border-left: 1px solid #161718; padding-left: 1.5rem; border-left-color: #e8401c; border-left-width: 4px; font-size: 1.25rem; }

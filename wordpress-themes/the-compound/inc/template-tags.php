@@ -32,7 +32,7 @@ function compound_badge( $args = array() ) {
 		<circle cx="100" cy="100" r="98" fill="#0d0d0e"/>
 		<defs><path id="<?php echo esc_attr( $id ); ?>" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
 		<g class="compound-badge__ring">
-			<text fill="var(--c-brand, #e8401c)" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="2">
+			<text fill="var(--c-brand, #e8401c)" font-family="Anton, Impact, sans-serif" font-size="27" letter-spacing="1.5">
 				<textPath href="#<?php echo esc_attr( $id ); ?>" textLength="440" lengthAdjust="spacing"><?php echo esc_html( implode( ' · ', $words ) . ' ·' ); ?></textPath>
 			</text>
 		</g>
@@ -55,7 +55,7 @@ function compound_site_logo() {
 	}
 	?>
 	<a class="site-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-		<?php echo compound_mark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<?php compound_badge( array( 'size' => 50 ) ); ?>
 		<span class="site-logo__word"><?php bloginfo( 'name' ); ?></span>
 	</a>
 	<?php
@@ -122,8 +122,9 @@ function compound_meta_row( $middle = '' ) {
  * @param string $size          Image size.
  * @param string $class         Class for the img / placeholder.
  * @param string $label         Placeholder label.
+ * @param string $variant       Placeholder look: sea, bush, house or gym.
  */
-function compound_image( $attachment_id, $size = 'large', $class = '', $label = '' ) {
+function compound_image( $attachment_id, $size = 'large', $class = '', $label = '', $variant = '' ) {
 	if ( is_numeric( $attachment_id ) && (int) $attachment_id > 0 ) {
 		$html = wp_get_attachment_image( (int) $attachment_id, $size, false, array( 'class' => $class, 'loading' => 'lazy' ) );
 		if ( $html ) {
@@ -134,8 +135,10 @@ function compound_image( $attachment_id, $size = 'large', $class = '', $label = 
 		printf( '<img class="%s" src="%s" alt="" loading="lazy">', esc_attr( $class ), esc_url( $attachment_id ) );
 		return;
 	}
-	$variants = array( 'dawn', 'day', 'dusk' );
-	$variant  = $variants[ abs( crc32( (string) $label . $class ) ) % 3 ];
+	$variants = array( 'sea', 'bush', 'house' );
+	if ( ! $variant ) {
+		$variant = $variants[ abs( crc32( (string) $label . $class ) ) % 3 ];
+	}
 	printf(
 		'<div class="placeholder placeholder--%1$s %2$s" role="img" aria-label="%3$s"><span class="placeholder__sun"></span><span class="placeholder__sea"></span>%4$s</div>',
 		esc_attr( $variant ),
@@ -255,8 +258,9 @@ function compound_posted_on() {
 function compound_menu_fallback() {
 	$items = array(
 		'#stay'    => __( 'Stay', 'the-compound' ),
-		'#offer'   => __( 'The Spaces', 'the-compound' ),
-		'#events'  => __( 'Gatherings', 'the-compound' ),
+		'#offer'   => __( 'Café & Studio', 'the-compound' ),
+		'#train'   => __( 'Gym', 'the-compound' ),
+		'#events'  => __( 'Events', 'the-compound' ),
 		'#gallery' => __( 'Gallery', 'the-compound' ),
 		'#contact' => __( 'Contact', 'the-compound' ),
 	);

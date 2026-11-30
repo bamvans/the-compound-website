@@ -182,6 +182,15 @@ function compound_customize_register( $wp_customize ) {
 	$add( 'stay_text', $s, __( 'Text', 'the-compound' ), 'textarea' );
 	$add( 'stay_features', $s, __( 'Features (one per line)', 'the-compound' ), 'textarea' );
 
+	// Train.
+	$wp_customize->add_section( 'compound_train', array( 'title' => __( 'Train (gym section)', 'the-compound' ), 'panel' => 'compound', 'priority' => 45 ) );
+	$s = 'compound_train';
+	$add( 'train_image', $s, __( 'Image', 'the-compound' ), 'image' );
+	$add( 'train_title', $s, __( 'Title (empty to hide section)', 'the-compound' ) );
+	$add( 'train_script', $s, __( 'Script word', 'the-compound' ) );
+	$add( 'train_text', $s, __( 'Text', 'the-compound' ), 'textarea' );
+	$add( 'train_list', $s, __( 'Kit list (one per line)', 'the-compound' ), 'textarea' );
+
 	// Posters.
 	$s = 'compound_posters';
 	$add( 'posters_title', $s, __( 'Section title', 'the-compound' ) );

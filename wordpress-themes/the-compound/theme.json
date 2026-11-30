@@ -11,34 +11,39 @@
 			"defaultPalette": false,
 			"palette": [
 				{
-					"slug": "limewash",
-					"color": "#f6f2ec",
-					"name": "Limewash"
+					"slug": "soft-white",
+					"color": "#f3f2ee",
+					"name": "Soft white"
 				},
 				{
-					"slug": "sand",
-					"color": "#ebe3d7",
-					"name": "Sand"
+					"slug": "concrete",
+					"color": "#e4e2dc",
+					"name": "Concrete"
 				},
 				{
 					"slug": "stone",
-					"color": "#cdc2b2",
+					"color": "#bcb9b1",
 					"name": "Stone"
 				},
 				{
-					"slug": "olive",
-					"color": "#59604a",
-					"name": "Fynbos olive"
+					"slug": "bush",
+					"color": "#3f5137",
+					"name": "Bush green"
 				},
 				{
-					"slug": "sea",
-					"color": "#233a3d",
-					"name": "Deep sea"
+					"slug": "sage",
+					"color": "#a9b89c",
+					"name": "Sage"
 				},
 				{
-					"slug": "ink",
-					"color": "#1f1d1a",
-					"name": "Ink"
+					"slug": "timber",
+					"color": "#9a7656",
+					"name": "Timber"
+				},
+				{
+					"slug": "charcoal",
+					"color": "#151617",
+					"name": "Charcoal"
 				},
 				{
 					"slug": "brand",
@@ -56,13 +61,18 @@
 			"fontFamilies": [
 				{
 					"slug": "display",
-					"name": "Instrument Serif (display)",
-					"fontFamily": "'Instrument Serif', Georgia, serif"
+					"name": "Anton (display)",
+					"fontFamily": "Anton, Impact, 'Arial Narrow', sans-serif"
 				},
 				{
 					"slug": "body",
-					"name": "Manrope (body)",
-					"fontFamily": "Manrope, system-ui, sans-serif"
+					"name": "Inter (body)",
+					"fontFamily": "Inter, system-ui, sans-serif"
+				},
+				{
+					"slug": "script",
+					"name": "Yellowtail (script)",
+					"fontFamily": "Yellowtail, 'Brush Script MT', cursive"
 				}
 			]
 		}
