@@ -142,7 +142,7 @@ add_action( 'widgets_init', 'compound_widgets_init' );
  * @return string[]
  */
 function compound_body_classes( $classes ) {
-	if ( is_front_page() && ! is_home() ) {
+	if ( is_front_page() ) {
 		$classes[] = 'has-hero';
 	}
 	return $classes;

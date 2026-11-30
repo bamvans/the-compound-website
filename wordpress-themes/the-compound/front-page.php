@@ -143,6 +143,7 @@ if ( $ticker ) :
 		<header class="section__head section__head--center">
 			<?php compound_heading( compound_mod( 'offer_title' ), compound_mod( 'offer_script' ) ); ?>
 		</header>
+		<p class="swipe-hint" aria-hidden="true"><?php esc_html_e( 'Swipe', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></p>
 		<div class="offer__grid">
 			<?php
 			foreach ( compound_offerings() as $key => $unused ) :
