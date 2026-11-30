@@ -184,6 +184,11 @@ function compound_whatsapp_url() {
  */
 function compound_booking_url( $type = 'gym' ) {
 	$url = compound_mod( 'booking_url' );
+	// Types with an online booking section (classes, PT, studio) go to the
+	// Book page; everything else (café, events, rooftop…) stays an enquiry.
+	if ( ! $url && function_exists( 'compound_book_page_url' ) && compound_type_to_section( $type ) ) {
+		$url = compound_book_page_url( compound_type_to_section( $type ) );
+	}
 	return $url ? $url : compound_enquiry_url( $type );
 }
 

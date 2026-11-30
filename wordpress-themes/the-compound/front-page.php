@@ -116,7 +116,8 @@ endif;
 					<h3 class="plan__title"><?php echo esc_html( compound_mod( "plan_{$i}_title" ) ); ?></h3>
 					<p><?php echo esc_html( compound_mod( "plan_{$i}_text" ) ); ?></p>
 					<p class="plan__price"><?php echo esc_html( compound_mod( "plan_{$i}_price" ) ); ?></p>
-					<a class="link-arrow" href="<?php echo esc_url( compound_enquiry_url( 'gym', compound_mod( "plan_{$i}_title" ) ) ); ?>"><?php esc_html_e( 'Enquire', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
+					<?php $plan_url = compound_book_page_url( 2 === $i ? 'memberships' : ( 3 === $i ? 'training' : 'classes' ) ); ?>
+					<a class="link-arrow" href="<?php echo esc_url( $plan_url ? $plan_url : compound_enquiry_url( 'gym', compound_mod( "plan_{$i}_title" ) ) ); ?>"><?php echo $plan_url ? esc_html__( 'Book now', 'the-compound' ) : esc_html__( 'Enquire', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
 				</article>
 			<?php endforeach; ?>
 		</div>
@@ -152,7 +153,7 @@ if ( $ticker ) :
 					continue;
 				}
 				$url = compound_mod( "offer_{$key}_url" );
-				$url  = $url ? $url : compound_enquiry_url( $key );
+				$url  = $url ? $url : compound_booking_url( $key );
 				$look = array(
 					'stay'      => 'sea',
 					'cafe'      => 'house',

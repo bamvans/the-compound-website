@@ -22,6 +22,14 @@ Live preview: https://bamvans.github.io/the-compound-website/ (sample content an
 
 Optional, hidden by default: an **Accommodation** section and **"Made for…" poster cards**. Fill in their titles in the Customizer to switch them on.
 
+**Booking, payments & member login:**
+- **Book & join** page template: class timetable, personal training, studio hire and memberships, each shown from a plugin (Amelia for bookings, Paid Memberships Pro for memberships) with **PayFast** or **Yoco** taking the payment.
+- **Member area** page template: real WordPress login; members see their membership, billing and bookings.
+- "Book now" and "Log in" in the header; every Book button opens the right section.
+- Without the plugins, the Book page falls back to the enquiry form, so nothing breaks.
+- **Step-by-step setup: see [BOOKING-SETUP.md](BOOKING-SETUP.md).**
+- *Demo mode* (Customizer) shows a clickable sample booking flow for previews. Keep it off on the live site.
+
 **Enquiry form (booking on request, no plugin needed):**
 - Every "Enquire" button — hero, header, each offering card, each event — jumps to the form with the right option pre-selected (Stay, Gym, Studio, Café, Event, Workshop…). Event buttons also pre-fill the message with the event name.
 - Fields: enquiry type, name, email, phone, number of people, from/to dates, message.
@@ -74,6 +82,7 @@ the-compound/
 │   ├── defaults.php        all default copy + compound_mod() helper
 │   ├── enquiry.php         enquiry form, email + saved Enquiries, [compound_enquiry]
 │   ├── elementor.php       Elementor / Theme Builder compatibility
+│   ├── booking.php         booking/membership settings, Book & Member pages, demo mode
 │   ├── customizer.php      "The Compound" Customizer panel
 │   ├── events.php          Events & Workshops post type + meta box
 │   └── template-tags.php   badge SVG, headings, icons, helpers
@@ -81,6 +90,8 @@ the-compound/
 ├── header.php / footer.php
 ├── index.php, page.php, single.php, archive.php, search.php, 404.php
 ├── template-full-width.php "Full width (Elementor)" page template
+├── template-book.php       "Book & join" page template
+├── template-account.php    "Member area" page template
 ├── archive-compound_event.php, single-compound_event.php, taxonomy-compound_event_type.php
 ├── template-parts/         page hero, post card, event card, pagination
 └── assets/css/main.css, assets/css/editor.css, assets/js/main.js

@@ -16,6 +16,7 @@ require COMPOUND_DIR . '/inc/template-tags.php';
 require COMPOUND_DIR . '/inc/customizer.php';
 require COMPOUND_DIR . '/inc/events.php';
 require COMPOUND_DIR . '/inc/enquiry.php';
+require COMPOUND_DIR . '/inc/booking.php';
 require COMPOUND_DIR . '/inc/elementor.php';
 
 /**
