@@ -95,8 +95,9 @@ function compound_defaults() {
 		'facebook_url'    => '',
 		'tiktok_url'      => '',
 		'booking_url'     => '',
-		'booking_label'   => __( 'Book your stay', 'the-compound' ),
-		'show_map'        => true,
+		'booking_label'   => __( 'Enquire now', 'the-compound' ),
+		'enquiry_email'   => '',
+		'show_map'        => false,
 
 		// Hero.
 		'hero_image'      => '',
@@ -136,9 +137,9 @@ function compound_defaults() {
 		'gallery_shortcode' => '',
 
 		// Contact.
-		'contact_title'   => __( 'Come', 'the-compound' ),
-		'contact_script'  => __( 'find us', 'the-compound' ),
-		'contact_text'    => __( 'Book a stay, a studio slot or a session — or just ask us anything. We’ll get back to you fast.', 'the-compound' ),
+		'contact_title'   => __( 'Enquire', 'the-compound' ),
+		'contact_script'  => __( 'say hello', 'the-compound' ),
+		'contact_text'    => __( 'Stays, studio slots, training sessions and events are all booked on request. Send us an enquiry and we’ll get back to you by email.', 'the-compound' ),
 
 		// Footer.
 		'footer_text'     => __( 'Gym · Studio · Stay · Events · Rooftop', 'the-compound' ),

@@ -17,10 +17,22 @@ The look comes straight from their Instagram: charcoal gym walls, the red-orange
 5. **Made for…** — 3 Instagram-style poster cards (Whale Watching, Kite Boarders, and a third you can rename) with blurred photo backgrounds.
 6. **What's on** — the next 3 upcoming events, pulled automatically.
 7. **Follow the feed** — 6 gallery images, or paste an Instagram-feed plugin shortcode to show the live feed.
-8. **Come find us** — address, WhatsApp, phone, email, Instagram and a Google map.
+8. **Enquire** — the enquiry form, plus address, phone, email and Instagram (optional map).
+
+**Enquiry form (booking on request, no plugin needed):**
+- Every "Enquire" button — hero, header, each offering card, each event — jumps to the form with the right option pre-selected (Stay, Gym, Studio, Café, Event, Workshop…). Event buttons also pre-fill the message with the event name.
+- Fields: enquiry type, name, email, phone, number of people, from/to dates, message.
+- Each enquiry is **emailed** to the address in *Customize → The Compound → Contact & booking* and **saved** under **Dashboard → Enquiries**, so nothing gets lost if an email bounces. Replies go straight to the visitor (Reply-To is set).
+- Spam protection: honeypot field, nonce, and a rate limit of 5 enquiries per IP per 10 minutes.
+- Use `[compound_enquiry]` to put the form on any other page, including inside Elementor (Shortcode widget).
+- **Tip:** install the free *WP Mail SMTP* plugin on the live site so emails land in the inbox rather than spam.
+
+**Works with Elementor:**
+- Pick the **Full width (Elementor)** page template to build a page in Elementor with the theme's header and footer around it.
+- Elementor Pro's Theme Builder can replace the header/footer if they ever want to.
 
 **Also:**
-- **Events & Workshops** post type (dashboard → *Events*) with date, time, price and ticket link fields. Past events drop off on their own. Includes an `/events/` listing page with type filters (Event / Workshop / Class) and an event page with a booking panel ("Get tickets", or "Book on WhatsApp" with the event name pre-filled).
+- **Events & Workshops** post type (dashboard → *Events*) with date, time, price and an optional ticket link. Past events drop off on their own. Includes an `/events/` listing page with type filters (Event / Workshop / Class) and an event page with a details panel ("Get tickets" if a ticket link is set, otherwise "Enquire about this event").
 - Floating WhatsApp button, mobile full-screen menu, sticky header that turns solid on scroll.
 - Templates for journal/blog, pages, search, archives and 404 ("Lost *at sea*").
 - Brand colours and fonts in the block editor (`theme.json`).
@@ -35,7 +47,7 @@ The look comes straight from their Instagram: charcoal gym walls, the red-orange
 
 ## Set it up (about 15 minutes)
 
-1. **Appearance → Customize → The Compound → Contact & booking**: add the booking link (Airbnb, Booking.com, LekkeSlaap…), WhatsApp number, email and socials. If there's no booking link, every Book button opens WhatsApp.
+1. **Appearance → Customize → The Compound → Contact & booking**: set **Send enquiries to** (their inbox), plus phone, WhatsApp, email and socials. Leave *External booking link* empty so all buttons go to the enquiry form.
 2. **Hero / What we offer / The stay / Made for… / Gallery**: upload photos and adjust the text. Every field already has starter copy, so anything you skip still looks finished.
 3. **Appearance → Menus**: build a *Primary* menu. Links like `/#stay`, `/#events` and `/#contact` jump to home-page sections. With no menu set, the theme shows those links automatically.
 4. **Events → Add event**: title, description, featured image, then the date/time/price/ticket fields in the sidebar.
@@ -57,15 +69,27 @@ the-compound/
 ├── theme.json              editor colours & fonts
 ├── inc/
 │   ├── defaults.php        all default copy + compound_mod() helper
+│   ├── enquiry.php         enquiry form, email + saved Enquiries, [compound_enquiry]
+│   ├── elementor.php       Elementor / Theme Builder compatibility
 │   ├── customizer.php      "The Compound" Customizer panel
 │   ├── events.php          Events & Workshops post type + meta box
 │   └── template-tags.php   badge SVG, headings, icons, helpers
 ├── front-page.php          the landing page
 ├── header.php / footer.php
 ├── index.php, page.php, single.php, archive.php, search.php, 404.php
+├── template-full-width.php "Full width (Elementor)" page template
 ├── archive-compound_event.php, single-compound_event.php, taxonomy-compound_event_type.php
 ├── template-parts/         page hero, post card, event card, pagination
 └── assets/css/main.css, assets/css/editor.css, assets/js/main.js
 ```
 
 Requires WordPress 6.2+ and PHP 7.4+. Tested on WordPress 7.1.
+
+## Static preview on GitHub Pages
+
+`../tools/export-static.py` turns a running local install into plain HTML for showing the design to the client. The result is in `/docs` on this branch.
+
+1. On GitHub: **Settings → Pages → Build and deployment → Deploy from a branch**, choose this branch and the `/docs` folder, then **Save**.
+2. After a minute it's live at `https://<user>.github.io/30-seconds-of-code/`.
+
+The preview has a "Design preview" banner, and its enquiry form only shows a message. On the real WordPress site the form sends email.

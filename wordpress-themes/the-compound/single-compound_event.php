@@ -45,8 +45,8 @@ while ( have_posts() ) :
 				</dl>
 				<?php if ( $url ) : ?>
 					<a class="btn btn--red btn--block" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get tickets', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
-				<?php elseif ( compound_whatsapp_url() ) : ?>
-					<a class="btn btn--red btn--block" href="<?php echo esc_url( compound_whatsapp_url() . '?text=' . rawurlencode( sprintf( /* translators: %s: event title. */ __( 'Hi! I’d like to book: %s', 'the-compound' ), get_the_title() ) ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Book on WhatsApp', 'the-compound' ); ?></a>
+				<?php else : ?>
+					<a class="btn btn--red btn--block" href="<?php echo esc_url( compound_enquiry_url( 'events', get_the_title() ) ); ?>"><?php esc_html_e( 'Enquire about this event', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
 				<?php endif; ?>
 				<a class="link-arrow" href="<?php echo esc_url( get_post_type_archive_link( 'compound_event' ) ); ?>"><?php esc_html_e( 'All events', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
 			</aside>

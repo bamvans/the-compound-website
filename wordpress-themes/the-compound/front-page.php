@@ -83,7 +83,8 @@ endif;
 				}
 				++$index;
 				$url = compound_mod( "offer_{$key}_url" );
-				$tag = $url ? 'a' : 'div';
+				$url = $url ? $url : compound_enquiry_url( $key );
+				$tag = 'a';
 				?>
 				<<?php echo esc_html( $tag ); ?> class="offer-card reveal"<?php echo $url ? ' href="' . esc_url( $url ) . '"' : ''; ?>>
 					<div class="offer-card__media">
@@ -96,6 +97,7 @@ endif;
 							<span class="script"><?php echo esc_html( compound_mod( "offer_{$key}_script" ) ); ?></span>
 						</h3>
 						<p><?php echo esc_html( compound_mod( "offer_{$key}_text" ) ); ?></p>
+						<span class="offer-card__more"><?php esc_html_e( 'Enquire', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></span>
 					</div>
 				</<?php echo esc_html( $tag ); ?>>
 			<?php endforeach; ?>
@@ -243,14 +245,16 @@ if ( $posters ) :
 					<li><?php echo compound_icon( 'instagram' ); // phpcs:ignore ?><a href="<?php echo esc_url( compound_instagram_url() ); ?>" target="_blank" rel="noopener">@<?php echo esc_html( ltrim( compound_mod( 'instagram' ), '@' ) ); ?></a></li>
 				<?php endif; ?>
 			</ul>
-			<a class="btn btn--red" href="<?php echo esc_url( compound_booking_url() ); ?>"><?php echo esc_html( compound_mod( 'booking_label' ) ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
+			<?php if ( compound_mod( 'show_map' ) && compound_mod( 'address' ) ) : ?>
+				<div class="contact__map">
+					<iframe title="<?php esc_attr_e( 'Map', 'the-compound' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+						src="<?php echo esc_url( 'https://maps.google.com/maps?q=' . rawurlencode( compound_mod( 'address' ) ) . '&z=13&output=embed' ); ?>"></iframe>
+				</div>
+			<?php endif; ?>
 		</div>
-		<?php if ( compound_mod( 'show_map' ) && compound_mod( 'address' ) ) : ?>
-			<div class="contact__map">
-				<iframe title="<?php esc_attr_e( 'Map', 'the-compound' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-					src="<?php echo esc_url( 'https://maps.google.com/maps?q=' . rawurlencode( compound_mod( 'address' ) ) . '&z=13&output=embed' ); ?>"></iframe>
-			</div>
-		<?php endif; ?>
+		<div class="contact__form">
+			<?php compound_enquiry_form(); ?>
+		</div>
 	</div>
 </section>
 

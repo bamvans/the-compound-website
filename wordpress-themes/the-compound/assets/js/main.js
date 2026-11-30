@@ -43,6 +43,44 @@
 		window.addEventListener( 'scroll', onScroll, { passive: true } );
 	}
 
+	// Enquiry links (…?type=gym#enquire): pick the dropdown option on this page
+	// instead of reloading, and prefill the message when ?about= is given.
+	var select = document.querySelector( '[data-enquiry-type]' );
+	var form = document.getElementById( 'enquire' );
+	function applyEnquiry( url ) {
+		var type = url.searchParams.get( 'type' );
+		var about = url.searchParams.get( 'about' );
+		if ( type && select && select.querySelector( 'option[value="' + type + '"]' ) ) {
+			select.value = type;
+		}
+		var msg = document.getElementById( 'enq-message' );
+		if ( about && msg && ! msg.value ) {
+			msg.value = 'Hi! I’d like to find out more about: ' + about;
+		}
+	}
+	if ( select && form ) {
+		applyEnquiry( new URL( window.location.href ) );
+		document.addEventListener( 'click', function ( e ) {
+			var link = e.target.closest( 'a[href*="#enquire"]' );
+			if ( ! link ) {
+				return;
+			}
+			var url = new URL( link.href, window.location.href );
+			if ( url.origin !== window.location.origin ) {
+				return;
+			}
+			e.preventDefault();
+			applyEnquiry( url );
+			form.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+			var first = document.getElementById( 'enq-name' );
+			if ( first ) {
+				setTimeout( function () {
+					first.focus( { preventScroll: true } );
+				}, 600 );
+			}
+		} );
+	}
+
 	// Reveal-on-scroll.
 	var items = document.querySelectorAll( '.reveal' );
 	if ( ! ( 'IntersectionObserver' in window ) ) {

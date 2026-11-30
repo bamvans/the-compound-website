@@ -155,16 +155,15 @@ function compound_whatsapp_url() {
 }
 
 /**
- * Primary booking URL — booking link, else WhatsApp, else the contact section.
+ * Primary call-to-action URL: an external booking link if one is set,
+ * otherwise the enquiry form with the given type pre-selected.
  *
+ * @param string $type Enquiry type slug.
  * @return string
  */
-function compound_booking_url() {
+function compound_booking_url( $type = 'stay' ) {
 	$url = compound_mod( 'booking_url' );
-	if ( ! $url ) {
-		$url = compound_whatsapp_url();
-	}
-	return $url ? $url : home_url( '/#contact' );
+	return $url ? $url : compound_enquiry_url( $type );
 }
 
 /**

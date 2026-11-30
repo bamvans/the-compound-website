@@ -467,15 +467,51 @@ button { font: inherit; }
 
 /* ---------- Contact ---------- */
 .contact { background: var(--c-charcoal); }
-.contact__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: stretch; }
+.contact__grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
 .contact .compound-heading { margin-bottom: 1.5rem; }
 .contact__list { list-style: none; margin: 2rem 0 2.5rem; padding: 0; }
 .contact__list li { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 0; border-top: 1px solid var(--c-line); }
 .contact__list .icon { flex: none; color: var(--c-red); margin-top: 0.2em; }
 .contact__list a { text-decoration: none; }
-.contact__map { min-height: 420px; border-radius: var(--radius); overflow: hidden; background: var(--c-slate); }
-.contact__map iframe { width: 100%; height: 100%; min-height: 420px; border: 0; filter: grayscale(1) invert(0.92) contrast(0.9); }
+.contact__map { height: 260px; border-radius: var(--radius); overflow: hidden; background: var(--c-slate); }
+.contact__map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(0.92) contrast(0.9); }
 @media (max-width: 860px) { .contact__grid { grid-template-columns: 1fr; } }
+
+/* ---------- Enquiry form ---------- */
+.enquiry { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--c-ink); border: 1px solid var(--c-line); border-radius: var(--radius); scroll-margin-top: calc(var(--header-h) + 1rem); }
+.enquiry__form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1rem; }
+.field { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.field--full { grid-column: 1 / -1; }
+.field label { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted); }
+.field label span { color: var(--c-red); }
+.field input, .field select, .field textarea {
+	width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--c-line); border-radius: var(--radius);
+	background: var(--c-charcoal); color: var(--c-text); font: inherit; font-size: 1rem;
+	transition: border-color 0.2s, background 0.2s; color-scheme: dark;
+}
+.field select {
+	appearance: none; padding-right: 2.5rem; cursor: pointer;
+	background: var(--c-charcoal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e8401c' stroke-width='2'/%3E%3C/svg%3E") right 1rem center no-repeat;
+}
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--c-red); background-color: #1d2024; }
+.field textarea { resize: vertical; min-height: 130px; }
+.enquiry__submit { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 0.5rem; }
+.enquiry__small { margin: 0; font-size: 0.8125rem; color: var(--c-muted); }
+.enquiry__hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.enquiry__notice { margin-bottom: 1.5rem; padding: 1rem 1.25rem; border-radius: var(--radius); font-size: 0.95rem; }
+.enquiry__notice--ok { background: rgba(37, 211, 102, 0.12); border: 1px solid rgba(37, 211, 102, 0.5); }
+.enquiry__notice--error { background: rgba(232, 64, 28, 0.12); border: 1px solid var(--c-red); }
+.section--light .enquiry { background: #fff; border-color: rgba(0, 0, 0, 0.1); }
+.section--light .field input, .section--light .field select, .section--light .field textarea { background-color: var(--c-bone); color: var(--c-ink); border-color: rgba(0, 0, 0, 0.15); color-scheme: light; }
+@media (max-width: 560px) { .enquiry__form { grid-template-columns: 1fr; } }
+
+.offer-card__more {
+	display: inline-flex; align-items: center; gap: 0.4em; margin-top: 1rem;
+	font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-red);
+}
+.offer-card__more .icon { width: 1em; height: 1em; transition: transform 0.25s var(--ease); }
+.offer-card:hover .offer-card__more .icon { transform: translateX(4px); }
+.full-width-content > * { max-width: none; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--c-ink); color: var(--c-muted); font-size: 0.95rem; border-top: 4px solid var(--c-red); }

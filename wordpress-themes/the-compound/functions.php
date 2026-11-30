@@ -15,6 +15,8 @@ require COMPOUND_DIR . '/inc/defaults.php';
 require COMPOUND_DIR . '/inc/template-tags.php';
 require COMPOUND_DIR . '/inc/customizer.php';
 require COMPOUND_DIR . '/inc/events.php';
+require COMPOUND_DIR . '/inc/enquiry.php';
+require COMPOUND_DIR . '/inc/elementor.php';
 
 /**
  * Theme supports, menus and image sizes.

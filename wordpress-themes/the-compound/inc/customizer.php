@@ -134,8 +134,9 @@ function compound_customize_register( $wp_customize ) {
 
 	// Contact & booking.
 	$s = 'compound_contact';
-	$add( 'booking_url', $s, __( 'Booking link (Airbnb, Booking.com, LekkeSlaap…)', 'the-compound' ), 'url', array( 'description' => __( 'If empty, the Book button opens WhatsApp, then falls back to the contact section.', 'the-compound' ) ) );
-	$add( 'booking_label', $s, __( 'Book button label', 'the-compound' ) );
+	$add( 'enquiry_email', $s, __( 'Send enquiries to (email)', 'the-compound' ), 'email', array( 'description' => __( 'Enquiry form submissions are emailed here and saved under Dashboard → Enquiries. Defaults to the email below, then the site admin email.', 'the-compound' ) ) );
+	$add( 'booking_label', $s, __( 'Main button label', 'the-compound' ) );
+	$add( 'booking_url', $s, __( 'External booking link (optional)', 'the-compound' ), 'url', array( 'description' => __( 'Leave empty to send every button to the enquiry form. Only set this if they start using Airbnb, LekkeSlaap etc.', 'the-compound' ) ) );
 	$add( 'whatsapp', $s, __( 'WhatsApp number', 'the-compound' ), 'text', array( 'description' => __( 'e.g. 082 123 4567 or +27 82 123 4567', 'the-compound' ) ) );
 	$add( 'phone', $s, __( 'Phone', 'the-compound' ) );
 	$add( 'email', $s, __( 'Email', 'the-compound' ), 'email' );
