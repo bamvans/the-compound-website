@@ -1,0 +1,25 @@
+/* Make the block editor feel like the front end. */
+body {
+	font-family: Inter, system-ui, sans-serif;
+	font-size: 1.0625rem;
+	line-height: 1.65;
+	color: #0e0f11;
+	background: #f2efe9;
+}
+h1, h2, h3,
+.editor-post-title__input {
+	font-family: Anton, Impact, sans-serif;
+	font-weight: 400;
+	text-transform: uppercase;
+	line-height: 1;
+}
+a { color: #c22d10; }
+.wp-block-button__link {
+	border-radius: 999px;
+	background: #e8401c;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+blockquote { border-left: 4px solid #e8401c; padding-left: 1.5rem; }

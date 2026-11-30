@@ -1,0 +1,15 @@
+/*
+Theme Name: The Compound
+Theme URI: https://www.instagram.com/thecompoundkzn/
+Description: A bespoke theme for The Compound KZN — a South Coast getaway on Bazley Beach with a sea-view stay, gym, studio, café, rooftop, events and workshops. Dark charcoal, red-orange accents, condensed display type and a rotating badge, all editable from Appearance → Customize. Includes an Events & Workshops post type.
+Version: 1.0.0
+Requires at least: 6.2
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: the-compound
+Tags: one-column, custom-menu, custom-logo, featured-images, theme-options, translation-ready, block-styles, wide-blocks
+*/
+
+/* All front-end styles live in assets/css/main.css. */
