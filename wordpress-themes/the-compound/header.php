@@ -10,7 +10,7 @@
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#111214">
+	<meta name="theme-color" content="#f6f2ec">
 	<script>document.documentElement.classList.add("js");</script>
 	<?php wp_head(); ?>
 </head>

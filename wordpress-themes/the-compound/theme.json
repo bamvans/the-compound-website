@@ -3,24 +3,67 @@
 	"version": 3,
 	"settings": {
 		"appearanceTools": true,
-		"layout": { "contentSize": "760px", "wideSize": "1040px" },
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1040px"
+		},
 		"color": {
 			"defaultPalette": false,
 			"palette": [
-				{ "slug": "red", "color": "#e8401c", "name": "Compound red" },
-				{ "slug": "red-deep", "color": "#c22d10", "name": "Deep red" },
-				{ "slug": "ink", "color": "#0e0f11", "name": "Ink" },
-				{ "slug": "charcoal", "color": "#17191c", "name": "Charcoal" },
-				{ "slug": "slate", "color": "#23262b", "name": "Slate" },
-				{ "slug": "bone", "color": "#f2efe9", "name": "Bone" },
-				{ "slug": "white", "color": "#ffffff", "name": "White" }
+				{
+					"slug": "limewash",
+					"color": "#f6f2ec",
+					"name": "Limewash"
+				},
+				{
+					"slug": "sand",
+					"color": "#ebe3d7",
+					"name": "Sand"
+				},
+				{
+					"slug": "stone",
+					"color": "#cdc2b2",
+					"name": "Stone"
+				},
+				{
+					"slug": "olive",
+					"color": "#59604a",
+					"name": "Fynbos olive"
+				},
+				{
+					"slug": "sea",
+					"color": "#233a3d",
+					"name": "Deep sea"
+				},
+				{
+					"slug": "ink",
+					"color": "#1f1d1a",
+					"name": "Ink"
+				},
+				{
+					"slug": "brand",
+					"color": "#e8401c",
+					"name": "Compound red (accent)"
+				},
+				{
+					"slug": "white",
+					"color": "#ffffff",
+					"name": "White"
+				}
 			]
 		},
 		"typography": {
 			"fontFamilies": [
-				{ "slug": "display", "name": "Anton (display)", "fontFamily": "Anton, Impact, 'Arial Narrow', sans-serif" },
-				{ "slug": "body", "name": "Inter (body)", "fontFamily": "Inter, system-ui, sans-serif" },
-				{ "slug": "script", "name": "Yellowtail (script)", "fontFamily": "Yellowtail, 'Brush Script MT', cursive" }
+				{
+					"slug": "display",
+					"name": "Instrument Serif (display)",
+					"fontFamily": "'Instrument Serif', Georgia, serif"
+				},
+				{
+					"slug": "body",
+					"name": "Manrope (body)",
+					"fontFamily": "Manrope, system-ui, sans-serif"
+				}
 			]
 		}
 	}

@@ -11,7 +11,7 @@
 <footer class="site-footer">
 	<div class="wrap site-footer__top">
 		<div class="site-footer__brand">
-			<?php compound_badge( array( 'size' => 120, 'spin' => true ) ); ?>
+			<?php compound_badge( array( 'size' => 92 ) ); ?>
 			<div>
 				<p class="site-footer__name"><?php bloginfo( 'name' ); ?></p>
 				<p class="site-footer__tag"><?php echo esc_html( compound_mod( 'footer_text' ) ); ?></p>

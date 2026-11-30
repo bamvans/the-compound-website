@@ -157,7 +157,8 @@ function compound_customize_register( $wp_customize ) {
 	$add( 'hero_text', $s, __( 'Intro text', 'the-compound' ), 'textarea' );
 	$add( 'hero_cta2_label', $s, __( 'Second button label', 'the-compound' ) );
 	$add( 'hero_cta2_url', $s, __( 'Second button link', 'the-compound' ), 'url' );
-	$add( 'ticker', $s, __( 'Scrolling ticker words (comma separated)', 'the-compound' ) );
+	$add( 'ticker', $s, __( 'Scrolling line of words (comma separated, empty to hide)', 'the-compound' ) );
+	$add( 'intro_text', $s, __( 'Intro statement under the hero (empty to hide)', 'the-compound' ), 'textarea' );
 
 	// Offerings.
 	$s = 'compound_offer';

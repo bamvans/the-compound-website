@@ -32,11 +32,11 @@ function compound_badge( $args = array() ) {
 		<circle cx="100" cy="100" r="98" fill="#0d0d0e"/>
 		<defs><path id="<?php echo esc_attr( $id ); ?>" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
 		<g class="compound-badge__ring">
-			<text fill="var(--c-red, #e8401c)" font-family="Anton, Impact, sans-serif" font-size="27" letter-spacing="1.5">
+			<text fill="var(--c-brand, #e8401c)" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="2">
 				<textPath href="#<?php echo esc_attr( $id ); ?>" textLength="440" lengthAdjust="spacing"><?php echo esc_html( implode( ' · ', $words ) . ' ·' ); ?></textPath>
 			</text>
 		</g>
-		<g fill="var(--c-red, #e8401c)" transform="translate(100 100)">
+		<g fill="var(--c-brand, #e8401c)" transform="translate(100 100)">
 			<?php for ( $i = 0; $i < 4; $i++ ) : ?>
 				<rect x="-4.5" y="-30" width="9" height="60" rx="1.5" transform="rotate(<?php echo (int) ( $i * 45 ); ?>)"/>
 			<?php endfor; ?>
@@ -55,10 +55,24 @@ function compound_site_logo() {
 	}
 	?>
 	<a class="site-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-		<?php compound_badge( array( 'size' => 52 ) ); ?>
+		<?php echo compound_mark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<span class="site-logo__word"><?php bloginfo( 'name' ); ?></span>
 	</a>
 	<?php
+}
+
+/**
+ * The asterisk from their logo, as a small inline mark.
+ *
+ * @param string $class Extra class.
+ * @return string
+ */
+function compound_mark( $class = '' ) {
+	$bars = '';
+	for ( $i = 0; $i < 4; $i++ ) {
+		$bars .= '<rect x="-2.2" y="-11" width="4.4" height="22" rx="1" transform="rotate(' . ( $i * 45 ) . ')"/>';
+	}
+	return '<svg class="' . esc_attr( trim( 'compound-mark ' . $class ) ) . '" width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true" focusable="false"><g fill="currentColor">' . $bars . '</g></svg>';
 }
 
 /**
@@ -120,10 +134,14 @@ function compound_image( $attachment_id, $size = 'large', $class = '', $label = 
 		printf( '<img class="%s" src="%s" alt="" loading="lazy">', esc_attr( $class ), esc_url( $attachment_id ) );
 		return;
 	}
+	$variants = array( 'dawn', 'day', 'dusk' );
+	$variant  = $variants[ abs( crc32( (string) $label . $class ) ) % 3 ];
 	printf(
-		'<div class="placeholder %1$s" aria-hidden="true"><span>%2$s</span></div>',
+		'<div class="placeholder placeholder--%1$s %2$s" role="img" aria-label="%3$s"><span class="placeholder__sun"></span><span class="placeholder__sea"></span>%4$s</div>',
+		esc_attr( $variant ),
 		esc_attr( $class ),
-		esc_html( $label )
+		esc_attr( $label ? $label : __( 'Photo coming soon', 'the-compound' ) ),
+		$label ? '<span class="placeholder__label">' . esc_html( $label ) . '</span>' : ''
 	);
 }
 
@@ -237,8 +255,8 @@ function compound_posted_on() {
 function compound_menu_fallback() {
 	$items = array(
 		'#stay'    => __( 'Stay', 'the-compound' ),
-		'#offer'   => __( 'Gym & Studio', 'the-compound' ),
-		'#events'  => __( 'Events', 'the-compound' ),
+		'#offer'   => __( 'The Spaces', 'the-compound' ),
+		'#events'  => __( 'Gatherings', 'the-compound' ),
 		'#gallery' => __( 'Gallery', 'the-compound' ),
 		'#contact' => __( 'Contact', 'the-compound' ),
 	);

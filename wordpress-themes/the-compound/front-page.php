@@ -9,55 +9,59 @@ get_header();
 
 $hero_image = compound_mod( 'hero_image' );
 $hero_url   = is_numeric( $hero_image ) ? wp_get_attachment_image_url( (int) $hero_image, 'full' ) : '';
+$facts      = array_slice( array_filter( array_map( 'trim', explode( "\n", (string) compound_mod( 'stay_features' ) ) ) ), 0, 3 );
 ?>
 
 <section class="hero<?php echo $hero_url ? ' has-image' : ''; ?>" <?php echo $hero_url ? 'style="--hero-image:url(' . esc_url( $hero_url ) . ')"' : ''; ?>>
-	<div class="hero__hex" aria-hidden="true"></div>
+	<?php if ( ! $hero_url ) : ?>
+		<div class="hero__art" aria-hidden="true"><?php compound_image( '', 'full', 'placeholder--hero', '' ); ?></div>
+	<?php endif; ?>
 	<div class="wrap hero__inner">
-		<?php compound_meta_row( compound_mod( 'hero_eyebrow' ) ); ?>
+		<?php if ( compound_mod( 'hero_eyebrow' ) ) : ?>
+			<p class="eyebrow"><?php echo compound_mark(); // phpcs:ignore ?> <?php echo esc_html( compound_mod( 'hero_eyebrow' ) ); ?></p>
+		<?php endif; ?>
 		<h1 class="hero__title">
-			<span class="display"><?php echo esc_html( compound_mod( 'hero_title' ) ); ?></span>
+			<?php echo esc_html( compound_mod( 'hero_title' ) ); ?>
 			<?php if ( compound_mod( 'hero_script' ) ) : ?>
-				<span class="script"><?php echo esc_html( compound_mod( 'hero_script' ) ); ?></span>
+				<em><?php echo esc_html( compound_mod( 'hero_script' ) ); ?></em>
 			<?php endif; ?>
 		</h1>
 		<?php if ( compound_mod( 'hero_text' ) ) : ?>
 			<p class="hero__text"><?php echo esc_html( compound_mod( 'hero_text' ) ); ?></p>
 		<?php endif; ?>
 		<div class="hero__actions">
-			<a class="btn btn--red" href="<?php echo esc_url( compound_booking_url() ); ?>"><?php echo esc_html( compound_mod( 'booking_label' ) ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
+			<a class="btn btn--light" href="<?php echo esc_url( compound_booking_url() ); ?>"><?php echo esc_html( compound_mod( 'booking_label' ) ); ?></a>
 			<?php if ( compound_mod( 'hero_cta2_label' ) && compound_mod( 'hero_cta2_url' ) ) : ?>
-				<a class="btn btn--ghost" href="<?php echo esc_url( compound_mod( 'hero_cta2_url' ) ); ?>"><?php echo esc_html( compound_mod( 'hero_cta2_label' ) ); ?></a>
+				<a class="link-arrow link-arrow--light" href="<?php echo esc_url( compound_mod( 'hero_cta2_url' ) ); ?>"><?php echo esc_html( compound_mod( 'hero_cta2_label' ) ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
 			<?php endif; ?>
 		</div>
 	</div>
-	<div class="hero__badge"><?php compound_badge( array( 'size' => 170, 'spin' => true ) ); ?></div>
-	<a class="hero__scroll" href="#offer" aria-label="<?php esc_attr_e( 'Scroll down', 'the-compound' ); ?>"><span></span></a>
+	<?php if ( $facts ) : ?>
+		<ul class="hero__facts wrap">
+			<?php foreach ( $facts as $fact ) : ?>
+				<li><?php echo esc_html( $fact ); ?></li>
+			<?php endforeach; ?>
+		</ul>
+	<?php endif; ?>
 </section>
 
-<?php
-$ticker = array_filter( array_map( 'trim', explode( ',', (string) compound_mod( 'ticker' ) ) ) );
-if ( $ticker ) :
-	?>
-	<div class="ticker" aria-hidden="true">
-		<div class="ticker__track">
-			<?php for ( $n = 0; $n < 4; $n++ ) : ?>
-				<?php foreach ( $ticker as $word ) : ?>
-					<span><?php echo esc_html( $word ); ?></span><i>✱</i>
-				<?php endforeach; ?>
-			<?php endfor; ?>
+<?php if ( compound_mod( 'intro_text' ) ) : ?>
+	<section class="section intro">
+		<div class="wrap wrap--narrow">
+			<?php echo compound_mark( 'intro__mark' ); // phpcs:ignore ?>
+			<p class="intro__text reveal"><?php echo esc_html( compound_mod( 'intro_text' ) ); ?></p>
 		</div>
-	</div>
+	</section>
 <?php endif; ?>
 
 <?php
-// Optional intro: content of the page set as the static front page.
+// Optional extra intro: content of the page set as the static front page.
 if ( is_page() ) :
 	while ( have_posts() ) :
 		the_post();
 		if ( trim( get_the_content() ) ) :
 			?>
-			<section class="section section--light intro">
+			<section class="section section--tight">
 				<div class="wrap wrap--narrow entry-content">
 					<?php the_content(); ?>
 				</div>
@@ -68,51 +72,14 @@ if ( is_page() ) :
 endif;
 ?>
 
-<section class="section offer" id="offer">
-	<div class="wrap">
-		<header class="section__head">
-			<?php compound_heading( compound_mod( 'offer_title' ), compound_mod( 'offer_script' ) ); ?>
-		</header>
-		<div class="offer__grid">
-			<?php
-			$index = 0;
-			foreach ( compound_offerings() as $key => $unused ) :
-				$title = compound_mod( "offer_{$key}_title" );
-				if ( ! $title ) {
-					continue;
-				}
-				++$index;
-				$url = compound_mod( "offer_{$key}_url" );
-				$url = $url ? $url : compound_enquiry_url( $key );
-				$tag = 'a';
-				?>
-				<<?php echo esc_html( $tag ); ?> class="offer-card reveal"<?php echo $url ? ' href="' . esc_url( $url ) . '"' : ''; ?>>
-					<div class="offer-card__media">
-						<?php compound_image( compound_mod( "offer_{$key}_image" ), 'compound-card', 'offer-card__img', '✱' ); ?>
-					</div>
-					<div class="offer-card__body">
-						<span class="offer-card__num"><?php echo esc_html( sprintf( '%02d', $index ) ); ?></span>
-						<h3 class="offer-card__title">
-							<span class="display"><?php echo esc_html( $title ); ?></span>
-							<span class="script"><?php echo esc_html( compound_mod( "offer_{$key}_script" ) ); ?></span>
-						</h3>
-						<p><?php echo esc_html( compound_mod( "offer_{$key}_text" ) ); ?></p>
-						<span class="offer-card__more"><?php esc_html_e( 'Enquire', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></span>
-					</div>
-				</<?php echo esc_html( $tag ); ?>>
-			<?php endforeach; ?>
-		</div>
-	</div>
-</section>
-
-<section class="section section--light stay" id="stay">
+<section class="section stay" id="stay">
 	<div class="wrap stay__grid">
 		<div class="stay__media reveal">
-			<?php compound_image( compound_mod( 'stay_image' ), 'compound-card', 'stay__img', compound_mod( 'stay_title' ) ); ?>
-			<div class="stay__badge"><?php compound_badge( array( 'size' => 120 ) ); ?></div>
+			<div class="stay__main"><?php compound_image( compound_mod( 'stay_image' ), 'compound-card', 'stay__img', __( 'The house', 'the-compound' ) ); ?></div>
+			<div class="stay__inset"><?php compound_image( compound_mod( 'offer_stay_image' ), 'compound-square', 'stay__img', __( 'Bedroom', 'the-compound' ) ); ?></div>
 		</div>
 		<div class="stay__body reveal">
-			<?php compound_meta_row( __( 'Sea view stay', 'the-compound' ) ); ?>
+			<p class="eyebrow eyebrow--dark"><?php esc_html_e( 'The stay', 'the-compound' ); ?></p>
 			<?php compound_heading( compound_mod( 'stay_title' ), compound_mod( 'stay_script' ) ); ?>
 			<p class="lead"><?php echo esc_html( compound_mod( 'stay_text' ) ); ?></p>
 			<?php
@@ -121,11 +88,54 @@ endif;
 				?>
 				<ul class="features">
 					<?php foreach ( $features as $feature ) : ?>
-						<li><?php echo esc_html( $feature ); ?></li>
+						<li><?php echo compound_mark(); // phpcs:ignore ?><?php echo esc_html( $feature ); ?></li>
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
-			<a class="btn btn--dark" href="<?php echo esc_url( compound_booking_url() ); ?>"><?php echo esc_html( compound_mod( 'booking_label' ) ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
+			<a class="btn btn--dark" href="<?php echo esc_url( compound_booking_url() ); ?>"><?php echo esc_html( compound_mod( 'booking_label' ) ); ?></a>
+		</div>
+	</div>
+</section>
+
+<?php
+$ticker = array_filter( array_map( 'trim', explode( ',', (string) compound_mod( 'ticker' ) ) ) );
+if ( $ticker ) :
+	?>
+	<div class="ticker" aria-hidden="true">
+		<div class="ticker__track">
+			<?php for ( $n = 0; $n < 4; $n++ ) : ?>
+				<?php foreach ( $ticker as $word ) : ?>
+					<span><?php echo esc_html( $word ); ?></span><?php echo compound_mark(); // phpcs:ignore ?>
+				<?php endforeach; ?>
+			<?php endfor; ?>
+		</div>
+	</div>
+<?php endif; ?>
+
+<section class="section offer" id="offer">
+	<div class="wrap">
+		<header class="section__head section__head--center">
+			<?php compound_heading( compound_mod( 'offer_title' ), compound_mod( 'offer_script' ) ); ?>
+		</header>
+		<div class="offer__grid">
+			<?php
+			foreach ( compound_offerings() as $key => $unused ) :
+				$title = compound_mod( "offer_{$key}_title" );
+				if ( ! $title ) {
+					continue;
+				}
+				$url = compound_mod( "offer_{$key}_url" );
+				$url = $url ? $url : compound_enquiry_url( $key );
+				?>
+				<a class="offer-card reveal" href="<?php echo esc_url( $url ); ?>">
+					<div class="offer-card__media">
+						<?php compound_image( compound_mod( "offer_{$key}_image" ), 'compound-card', 'offer-card__img', $title ); ?>
+					</div>
+					<h3 class="offer-card__title"><?php echo esc_html( $title ); ?> <em><?php echo esc_html( compound_mod( "offer_{$key}_script" ) ); ?></em></h3>
+					<p><?php echo esc_html( compound_mod( "offer_{$key}_text" ) ); ?></p>
+					<span class="offer-card__more"><?php esc_html_e( 'Enquire', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></span>
+				</a>
+			<?php endforeach; ?>
 		</div>
 	</div>
 </section>
@@ -141,42 +151,41 @@ if ( $posters ) :
 	?>
 	<section class="section posters" id="getaways">
 		<div class="wrap">
-			<header class="section__head">
+			<header class="section__head section__head--split">
 				<?php compound_heading( compound_mod( 'posters_title' ), compound_mod( 'posters_script' ) ); ?>
+				<p class="lead"><?php esc_html_e( 'Every season on this coast has its own reason to come back.', 'the-compound' ); ?></p>
 			</header>
 			<div class="posters__grid">
 				<?php
 				foreach ( $posters as $i ) :
-					$img = compound_mod( "poster_{$i}_image" );
-					$bg  = is_numeric( $img ) ? wp_get_attachment_image_url( (int) $img, 'compound-card' ) : '';
 					$url = compound_mod( "poster_{$i}_url" );
-					$tag = $url ? 'a' : 'article';
+					$url = $url ? $url : compound_enquiry_url( 'stay', compound_mod( "poster_{$i}_big" ) . ' ' . compound_mod( "poster_{$i}_script" ) );
 					?>
-					<<?php echo esc_html( $tag ); ?> class="poster reveal<?php echo $bg ? ' has-image' : ''; ?>"<?php echo $bg ? ' style="--poster-image:url(' . esc_url( $bg ) . ')"' : ''; ?><?php echo $url ? ' href="' . esc_url( $url ) . '"' : ''; ?>>
-						<?php compound_meta_row( compound_mod( "poster_{$i}_meta" ) ); ?>
-						<div class="poster__center">
-							<h3 class="poster__title">
-								<span class="display"><?php echo esc_html( compound_mod( "poster_{$i}_big" ) ); ?></span>
-								<span class="script"><?php echo esc_html( compound_mod( "poster_{$i}_script" ) ); ?></span>
-							</h3>
+					<a class="poster reveal" href="<?php echo esc_url( $url ); ?>">
+						<div class="poster__media"><?php compound_image( compound_mod( "poster_{$i}_image" ), 'compound-card', 'poster__img', compound_mod( "poster_{$i}_big" ) ); ?></div>
+						<div class="poster__body">
+							<?php if ( compound_mod( "poster_{$i}_meta" ) ) : ?>
+								<span class="poster__meta"><?php echo esc_html( compound_mod( "poster_{$i}_meta" ) ); ?></span>
+							<?php endif; ?>
+							<h3 class="poster__title"><?php echo esc_html( compound_mod( "poster_{$i}_big" ) ); ?> <em><?php echo esc_html( compound_mod( "poster_{$i}_script" ) ); ?></em></h3>
 							<p><?php echo esc_html( compound_mod( "poster_{$i}_text" ) ); ?></p>
 						</div>
-						<span class="poster__year"><?php echo esc_html( compound_mod( 'posters_year' ) ); ?></span>
-					</<?php echo esc_html( $tag ); ?>>
+					</a>
 				<?php endforeach; ?>
 			</div>
 		</div>
 	</section>
 <?php endif; ?>
 
-<section class="section section--hex events" id="events">
-	<div class="wrap">
-		<header class="section__head section__head--split">
+<section class="section events" id="events">
+	<div class="wrap events__grid">
+		<header class="events__head">
 			<?php compound_heading( compound_mod( 'events_title' ), compound_mod( 'events_script' ) ); ?>
-			<a class="link-arrow" href="<?php echo esc_url( get_post_type_archive_link( 'compound_event' ) ); ?>"><?php esc_html_e( 'All events & workshops', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
+			<p class="lead"><?php esc_html_e( 'Small, considered get-togethers at the house. Spaces are limited — enquire to join.', 'the-compound' ); ?></p>
+			<a class="link-arrow" href="<?php echo esc_url( get_post_type_archive_link( 'compound_event' ) ); ?>"><?php esc_html_e( 'See everything coming up', 'the-compound' ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
 		</header>
 		<?php
-		$events = new WP_Query( compound_upcoming_events_args( 3 ) );
+		$events = new WP_Query( compound_upcoming_events_args( 4 ) );
 		if ( $events->have_posts() ) :
 			?>
 			<div class="events__list">
@@ -190,16 +199,16 @@ if ( $posters ) :
 			</div>
 		<?php else : ?>
 			<div class="events__empty">
-				<p><?php esc_html_e( 'New fight nights, rooftop sessions and workshops drop on Instagram first.', 'the-compound' ); ?></p>
+				<p><?php esc_html_e( 'New dates are announced on Instagram first.', 'the-compound' ); ?></p>
 				<?php if ( compound_instagram_url() ) : ?>
-					<a class="btn btn--ghost" href="<?php echo esc_url( compound_instagram_url() ); ?>" target="_blank" rel="noopener"><?php echo compound_icon( 'instagram' ); // phpcs:ignore ?> @<?php echo esc_html( ltrim( compound_mod( 'instagram' ), '@' ) ); ?></a>
+					<a class="link-arrow" href="<?php echo esc_url( compound_instagram_url() ); ?>" target="_blank" rel="noopener">@<?php echo esc_html( ltrim( compound_mod( 'instagram' ), '@' ) ); ?> <?php echo compound_icon( 'arrow' ); // phpcs:ignore ?></a>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 	</div>
 </section>
 
-<section class="section section--light gallery" id="gallery">
+<section class="section gallery" id="gallery">
 	<div class="wrap">
 		<header class="section__head section__head--split">
 			<?php compound_heading( compound_mod( 'gallery_title' ), compound_mod( 'gallery_script' ) ); ?>
@@ -211,11 +220,9 @@ if ( $posters ) :
 			<div class="gallery__feed"><?php echo do_shortcode( compound_mod( 'gallery_shortcode' ) ); ?></div>
 		<?php else : ?>
 			<div class="gallery__grid">
-				<?php
-				for ( $i = 1; $i <= 6; $i++ ) :
-					?>
+				<?php for ( $i = 1; $i <= 6; $i++ ) : ?>
 					<a class="gallery__item reveal" href="<?php echo esc_url( compound_instagram_url() ? compound_instagram_url() : '#' ); ?>" target="_blank" rel="noopener">
-						<?php compound_image( compound_mod( "gallery_{$i}" ), 'compound-square', 'gallery__img', '✱' ); ?>
+						<?php compound_image( compound_mod( "gallery_{$i}" ), 'compound-card', 'gallery__img', 'Moment ' . $i ); ?>
 					</a>
 				<?php endfor; ?>
 			</div>
@@ -226,6 +233,7 @@ if ( $posters ) :
 <section class="section contact" id="contact">
 	<div class="wrap contact__grid">
 		<div class="contact__body">
+			<p class="eyebrow eyebrow--dark"><?php esc_html_e( 'Enquiries', 'the-compound' ); ?></p>
 			<?php compound_heading( compound_mod( 'contact_title' ), compound_mod( 'contact_script' ) ); ?>
 			<p class="lead"><?php echo esc_html( compound_mod( 'contact_text' ) ); ?></p>
 			<ul class="contact__list">
