@@ -1,8 +1,10 @@
 # The Compound — WordPress theme
 
-A custom, from-scratch WordPress theme for **The Compound KZN** ([@thecompoundkzn](https://www.instagram.com/thecompoundkzn/)), a South Coast getaway on Bazley Beach with a sea-view stay, gym, studio, café, rooftop, events and workshops.
+A custom, from-scratch WordPress theme for **The Compound KZN** ([@thecompoundkzn](https://www.instagram.com/thecompoundkzn/)): a boxing and strength gym on the KZN South Coast with a café, photo studio, rooftop, events and workshops.
 
-The look comes straight from their Instagram: charcoal gym walls, the red-orange asterisk badge, tall condensed caps paired with a red script word ("WHALE *Watching*", "KITE *Boarders*"), the hexagon LED gym lights, and the poster meta row ("Bazley Beach · Accommodates 12+ · KZN").
+The look comes from their Instagram: charcoal walls, the red-orange asterisk badge, condensed caps paired with a red script word (like their posters), and the hexagon LED lights from the gym.
+
+Live preview: https://bamvans.github.io/the-compound-website/ (sample content and Unsplash stock photos).
 
 ![Screenshot](screenshot.png)
 
@@ -10,14 +12,15 @@ The look comes straight from their Instagram: charcoal gym walls, the red-orange
 
 **Home page sections** (each editable under **Appearance → Customize → The Compound**):
 
-1. **Hero** — full-screen image, poster meta row, big title + script line, Book / What's on buttons, spinning badge.
-2. **Ticker** — red scrolling strip: GYM ✱ STUDIO ✱ STAY ✱ EVENTS ✱ ROOFTOP ✱ CAFÉ ✱ WORKSHOPS.
-3. **Everything under one roof** — 6 cards (Stay, Gym, Studio, Café, Events, Workshops) with image, title, script word, text and an optional link.
-4. **Sea View Stay** — image, text, feature checklist and a booking button.
-5. **Made for…** — 3 Instagram-style poster cards (Whale Watching, Kite Boarders, and a third you can rename) with blurred photo backgrounds.
-6. **What's on** — the next 3 upcoming events, pulled automatically.
-7. **Follow the feed** — 6 gallery images, or paste an Instagram-feed plugin shortcode to show the live feed.
-8. **Enquire** — the enquiry form, plus address, phone, email and Instagram (optional map).
+1. **Hero:** photo, "THE COMPOUND *South Coast*", Book a session / What's on buttons, spinning badge.
+2. **Intro line**, then **Train *with us*:** the gym section with kit list and photo.
+3. **Ways *to train*:** Drop-in, Membership, Personal training (price lines editable; "Price on request" by default).
+4. **Ticker** and **Everything *under one roof*:** Gym, Café, Studio, Events, Workshops, Rooftop cards.
+5. **What's *on*:** the next upcoming events and workshops, pulled automatically.
+6. **Follow *the feed*:** six photos, or a live Instagram feed via a plugin shortcode.
+7. **Get *in touch*:** the enquiry form plus contact details.
+
+Optional, hidden by default: an **Accommodation** section and **"Made for…" poster cards**. Fill in their titles in the Customizer to switch them on.
 
 **Enquiry form (booking on request, no plugin needed):**
 - Every "Enquire" button — hero, header, each offering card, each event — jumps to the form with the right option pre-selected (Stay, Gym, Studio, Café, Event, Workshop…). Event buttons also pre-fill the message with the event name.
