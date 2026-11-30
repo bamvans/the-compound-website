@@ -21,7 +21,7 @@ host = urllib.parse.urlparse(SITE).netloc
 BANNER = ('<div style="position:relative;z-index:100;background:#e8401c;color:#fff;'
           'font:600 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;'
           'text-align:center;padding:8px 12px">Design preview &middot; concept website for The Compound '
-          '&middot; sample content</div>')
+          '&middot; sample content &amp; stock photos (Unsplash)</div>')
 DEMO_JS = ('<script>document.addEventListener("submit",function(e){var f=e.target;'
            'if(!f.classList.contains("enquiry__form"))return;e.preventDefault();'
            'var n=document.createElement("div");n.className="enquiry__notice enquiry__notice--ok";'
@@ -57,8 +57,10 @@ while queue:
     if ctype in ('text/html', 'text/css'):
         text = body.decode('utf-8')
         pages[dest] = (path, text, ctype)
-        for m in url_re.finditer(text):
-            raw = unescape(m.group(1) or m.group(2)).strip()
+        found = [unescape(m.group(1) or m.group(2)).strip() for m in url_re.finditer(text)]
+        for m in re.finditer(r'''srcset=["']([^"']+)''', text):
+            found += [part.strip().split(' ')[0] for part in unescape(m.group(1)).split(',') if part.strip()]
+        for raw in found:
             u = urllib.parse.urlparse(urllib.parse.urljoin(SITE + path, raw))
             if u.netloc != host or u.query or '/wp-admin' in u.path or '/wp-json' in u.path \
                     or u.path.endswith(('.php', '/feed/', 'xmlrpc.php')) or '/feed' in u.path:
